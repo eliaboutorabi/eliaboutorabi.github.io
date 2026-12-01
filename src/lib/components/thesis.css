@@ -1,0 +1,501 @@
+/* The thesis card and its reading room. The card borrows the project showcase's
+   frame; everything here is the fanned pages and the room they open into. */
+
+.thesis-band {
+	--blend-from: var(--warm);
+}
+
+.thesis-band + .testimonial-band {
+	--blend-from: var(--cream-soft);
+}
+
+.thesis-card:hover {
+	box-shadow: 0 26px 46px -32px rgba(43, 31, 23, 0.42);
+}
+
+/* Fanned pages */
+
+.thesis-media {
+	justify-content: space-between;
+}
+
+.thesis-deck {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: clamp(18px, 2.4vw, 34px) clamp(16px, 1.8vw, 26px) clamp(16px, 2vw, 26px);
+	color: #9a6f37;
+	text-decoration: none;
+	outline: none;
+}
+
+.thesis-fan {
+	--fan: 5.5deg;
+	display: block;
+	position: relative;
+	width: min(100%, 460px);
+	/* Room for the stack at its widest spread, pivoting on the bottom edge. */
+	aspect-ratio: 1 / 0.86;
+}
+
+.thesis-fan img {
+	position: absolute;
+	bottom: 12%;
+	left: 24%;
+	width: 52%;
+	max-width: none;
+	height: auto;
+	aspect-ratio: var(--page-ratio);
+	border: 1px solid rgba(192, 141, 79, 0.3);
+	border-radius: 5px;
+	background: #f8f1e7;
+	box-shadow: 0 16px 30px -18px rgba(43, 31, 23, 0.55);
+	transform: rotate(calc((var(--i) - 2) * var(--fan)));
+	transform-origin: 50% 100%;
+	transition:
+		transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1),
+		box-shadow 0.42s ease;
+}
+
+.thesis-deck:hover .thesis-fan,
+.thesis-deck:focus-visible .thesis-fan {
+	--fan: 10deg;
+}
+
+.thesis-deck:hover .thesis-fan img,
+.thesis-deck:focus-visible .thesis-fan img {
+	box-shadow: 0 22px 38px -18px rgba(43, 31, 23, 0.6);
+}
+
+.dark-theme .thesis-fan img {
+	border-color: rgba(216, 166, 95, 0.28);
+	filter: brightness(0.9);
+	box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.85);
+}
+
+.thesis-deck-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border: 1px solid rgba(192, 141, 79, 0.38);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--cream-soft) 70%, transparent);
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	transition:
+		background 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease;
+}
+
+.thesis-deck:hover .thesis-deck-hint,
+.thesis-deck:focus-visible .thesis-deck-hint {
+	border-color: var(--gold);
+	background: var(--cream-soft);
+	color: var(--gold);
+}
+
+.thesis-deck:focus-visible .thesis-deck-hint {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.dark-theme .thesis-deck {
+	color: var(--gold-light);
+}
+
+.rtl .thesis-deck-hint {
+	font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+	font-size: 12.5px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.thesis-card .thesis-subtitle {
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: 16px;
+	font-style: italic;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+.rtl .thesis-card .thesis-subtitle {
+	font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+	font-size: 15.5px;
+	font-style: normal;
+	line-height: 1.9;
+}
+
+.thesis-card .feature-figures {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(12px, 1.6vw, 22px);
+}
+
+/* Reading room */
+
+:root:has(.thesis-reader[open]) {
+	overflow: hidden;
+}
+
+.thesis-reader {
+	--room-ink: #f8efe4;
+	--room-muted: #cdb69c;
+	--room-gold: #e0b473;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden auto;
+	border: 0;
+	background: rgba(22, 16, 11, 0.9);
+	color: var(--room-ink);
+	backdrop-filter: blur(10px);
+	overscroll-behavior: contain;
+}
+
+.thesis-reader[open] {
+	display: flex;
+	flex-direction: column;
+	animation: thesis-room-in 0.28s ease both;
+}
+
+.thesis-reader::backdrop {
+	background: transparent;
+}
+
+@keyframes thesis-room-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.thesis-reader-close {
+	display: inline-flex;
+	position: fixed;
+	z-index: 2;
+	top: clamp(12px, 2vw, 22px);
+	inset-inline-end: clamp(12px, 2vw, 24px);
+	width: 42px;
+	height: 42px;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid rgba(224, 180, 115, 0.45);
+	border-radius: 50%;
+	background: rgba(22, 16, 11, 0.72);
+	color: var(--room-ink);
+	cursor: pointer;
+	transition:
+		background 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease;
+}
+
+.thesis-reader-close:hover {
+	border-color: var(--room-gold);
+	color: var(--room-gold);
+}
+
+.thesis-reader-close:focus-visible,
+.thesis-reader-more:focus-visible {
+	outline: 2px solid var(--room-gold);
+	outline-offset: 3px;
+}
+
+.thesis-reader-head {
+	flex: 0 0 auto;
+	width: min(100%, 860px);
+	padding: clamp(26px, 4.5vh, 48px) clamp(20px, 5vw, 52px) 0;
+	padding-inline-end: clamp(66px, 8vw, 96px);
+}
+
+.thesis-reader-venue {
+	margin: 0 0 12px;
+	color: var(--room-gold);
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	line-height: 1.6;
+	text-transform: uppercase;
+}
+
+.thesis-reader h2 {
+	margin: 0;
+	color: var(--room-ink);
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: clamp(24px, 3vw, 36px);
+	font-weight: 500;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.thesis-reader-subtitle {
+	margin: 8px 0 0;
+	color: var(--room-muted);
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: clamp(15px, 1.5vw, 18px);
+	font-style: italic;
+	line-height: 1.5;
+}
+
+.thesis-reader-author {
+	margin: 12px 0 0;
+	font-size: 14.5px;
+	font-weight: 700;
+}
+
+.thesis-reader-abstract {
+	display: -webkit-box;
+	overflow: hidden;
+	margin-top: 14px;
+	color: var(--room-muted);
+	font-size: 14.5px;
+	line-height: 1.75;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+
+.thesis-reader-abstract.expanded {
+	display: block;
+	overflow: visible;
+}
+
+.thesis-reader-abstract p {
+	margin: 0 0 12px;
+}
+
+/* Clamped, the abstract reads as one run of text so the three lines stay full. */
+.thesis-reader-abstract:not(.expanded) p {
+	display: inline;
+}
+
+.thesis-reader-abstract:not(.expanded) p::after {
+	content: ' ';
+}
+
+.thesis-reader-note {
+	font-style: italic;
+}
+
+.thesis-reader-more {
+	margin-top: 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--room-gold);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	cursor: pointer;
+}
+
+.thesis-reader-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 18px;
+}
+
+.thesis-reader-count {
+	color: var(--room-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.thesis-reader-stream {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	gap: 22px;
+	min-height: clamp(320px, 60dvh, 720px);
+	overflow: auto hidden;
+	padding: clamp(18px, 3vh, 30px) clamp(20px, 5vw, 52px) clamp(14px, 2.4vh, 24px);
+	/* The pages size themselves to whatever room the stream is given. */
+	container-type: size;
+	scroll-padding-inline: clamp(20px, 5vw, 52px);
+	scroll-snap-type: x proximity;
+	scrollbar-color: rgba(224, 180, 115, 0.55) transparent;
+	scrollbar-width: thin;
+}
+
+.thesis-reader-stream figure {
+	flex: 0 0 auto;
+	margin: 0;
+	scroll-snap-align: start;
+	animation: thesis-page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.thesis-reader-stream figure:nth-child(2) {
+	animation-delay: 0.06s;
+}
+
+.thesis-reader-stream figure:nth-child(3) {
+	animation-delay: 0.12s;
+}
+
+.thesis-reader-stream figure:nth-child(4) {
+	animation-delay: 0.18s;
+}
+
+@keyframes thesis-page-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px) rotate(-1.5deg);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.thesis-reader-stream a {
+	display: block;
+	border-radius: 6px;
+}
+
+.thesis-reader-stream a:focus-visible {
+	outline: 2px solid var(--room-gold);
+	outline-offset: 4px;
+}
+
+.thesis-reader-stream img {
+	display: block;
+	width: auto;
+	max-width: none;
+	/* As tall as the stream allows, but never wider than most of the screen. */
+	height: min(calc(100cqh - 30px), calc(88cqw / var(--page-ratio)));
+	aspect-ratio: var(--page-ratio);
+	border-radius: 6px;
+	background: #f8f1e7;
+	box-shadow: 0 24px 46px -22px rgba(0, 0, 0, 0.9);
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.thesis-reader-stream figure:hover img {
+	box-shadow: 0 32px 54px -22px rgba(0, 0, 0, 0.95);
+	transform: translateY(-5px);
+}
+
+.thesis-reader-stream figcaption {
+	margin-top: 10px;
+	color: var(--room-muted);
+	font-family: 'Courier New', monospace;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-align: center;
+}
+
+.rtl .thesis-reader h2 {
+	font-family: var(--fa-display-font), 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.rtl .thesis-reader-venue,
+.rtl .thesis-reader-subtitle,
+.rtl .thesis-reader-count {
+	font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+	font-style: normal;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.rtl .thesis-reader-venue,
+.rtl .thesis-reader-count {
+	font-size: 13px;
+}
+
+.rtl .thesis-reader-abstract {
+	font-size: 15px;
+	line-height: 2;
+}
+
+.rtl .thesis-reader-note {
+	font-style: normal;
+}
+
+@media (max-width: 980px) {
+	.thesis-fan {
+		width: min(100%, 400px);
+	}
+}
+
+@media (max-width: 640px) {
+	.thesis-card .feature-figures {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 14px;
+	}
+
+	.thesis-reader-stream {
+		gap: 14px;
+	}
+}
+
+/* On a wide screen the text stands beside the pages, which then take the full height. */
+@media (min-width: 900px) and (min-height: 480px) {
+	.thesis-reader[open] {
+		flex-direction: row;
+		overflow: hidden;
+	}
+
+	.thesis-reader-head {
+		width: auto;
+		height: 100dvh;
+		flex: 0 0 clamp(300px, 31vw, 420px);
+		overflow: hidden auto;
+		padding: clamp(28px, 5vh, 56px) clamp(22px, 2.6vw, 40px);
+		border-inline-end: 1px solid rgba(224, 180, 115, 0.18);
+		scrollbar-color: rgba(224, 180, 115, 0.4) transparent;
+		scrollbar-width: thin;
+	}
+
+	.thesis-reader-abstract {
+		-webkit-line-clamp: 9;
+		line-clamp: 9;
+	}
+
+	.thesis-reader-stream {
+		min-width: 0;
+		height: 100dvh;
+		min-height: 0;
+		padding-inline: clamp(20px, 2.6vw, 40px);
+		scroll-padding-inline: clamp(20px, 2.6vw, 40px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.thesis-fan img,
+	.thesis-reader-stream img {
+		transition: none;
+	}
+
+	.thesis-reader[open],
+	.thesis-reader-stream figure {
+		animation: none;
+	}
+}

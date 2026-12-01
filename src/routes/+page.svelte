@@ -4,6 +4,7 @@
 		BadgeCheck,
 		BrainCog,
 		BookOpenCheck,
+		BookOpenText,
 		BriefcaseBusiness,
 		ChartColumnIncreasing,
 		ChartNoAxesCombined,
@@ -25,7 +26,9 @@
 	import GithubMark from '$lib/components/GithubMark.svelte';
 	import Presentation from '$lib/components/Presentation.svelte';
 	import ProjectShowcase from '$lib/components/ProjectShowcase.svelte';
+	import ThesisShowcase from '$lib/components/ThesisShowcase.svelte';
 	import type { Copy, Locale } from '$lib/types/copy';
+	import type { ThesisFile } from '$lib/types/thesis';
 
 	type NavKey = 'about' | 'work' | 'resume' | 'contact';
 	type HeaderNavKey = NavKey | 'linkedin' | 'github';
@@ -43,6 +46,14 @@
 		label: 'youtube.com · Rowbot',
 		id: 'sFGWTywSG4c',
 		poster: '/media/rowbot-video-poster.jpg'
+	};
+
+	// The thesis PDF and the page images rendered from it (static/media/thesis).
+	const thesisFile: ThesisFile = {
+		pdf: '/media/thesis/Elham_Aboutorabi_Masters_Thesis.pdf',
+		images: '/media/thesis',
+		pages: 47,
+		pageSize: { width: 960, height: 1242 }
 	};
 
 	const verity = {
@@ -375,6 +386,53 @@
 					'Aboumoslem Soccer Club, 2004-2024: player, certified coach and official, with four years of club leadership.'
 				]
 			},
+			thesis: {
+				...thesisFile,
+				kicker: 'Research',
+				heading: "Master's Thesis",
+				intro:
+					"The research I completed for my master's degree in accounting, on how the make-up of a company's board relates to the way it borrows.",
+				meta: "Master's Thesis · Accounting · 2016",
+				title: 'Board Independence and Corporate Debt',
+				subtitle: 'Empirical Evidence from the Top 50 Companies on the Tehran Stock Exchange',
+				credit:
+					'Islamic Azad University, Tehran Science and Research Branch · Supervisor: Dr. Habibollah Nakhaei · Advisor: Dr. Karim Nakhaei',
+				summary:
+					'My thesis asks whether independent directors change how much a company borrows. Board independence and firm size together explained 39.8% of the variance in corporate debt.',
+				points: [
+					'Sample: the Top 50 companies on the Tehran Stock Exchange, 42 of them with complete multi-year records.',
+					'Methods: Pearson correlation, independent-samples t-tests and multiple linear regression.',
+					'Finding: board independence is significantly related to total debt (r = 0.436) and financial leverage (r = 0.567), but not to the P/E ratio or firm age.'
+				],
+				figures: [
+					{ value: '50', label: 'Top TSE firms sampled' },
+					{ value: '42', label: 'Firms with complete records' },
+					{ value: '39.8%', label: 'Debt variance explained' },
+					{ value: '0.567', label: 'Independence-leverage correlation' }
+				],
+				tags: [
+					'Board Independence',
+					'Corporate Debt',
+					'Financial Leverage',
+					'Corporate Governance',
+					'Tehran Stock Exchange'
+				],
+				read: 'Read the thesis',
+				download: 'Download PDF',
+				venue:
+					"Master's Thesis in Accounting · Islamic Azad University, Tehran Science and Research Branch · 2016",
+				author: 'Elham Aboutorabi',
+				abstract: [
+					'In the evolution of modern public corporations under the corporate governance paradigm, the presence of independent directors on the board of directors has emerged as a cornerstone of organizational oversight. Because independent (non-executive) directors lack direct operational dependence on executive management, they are better positioned to exercise objective supervision over executive officers and mitigate agency conflicts between shareholders and managers.',
+					'This thesis investigates the role and empirical impact of board independence on corporate debt levels among leading publicly traded firms in Iran. The initial sample comprises the Top 50 companies listed on the Tehran Stock Exchange (TSE), selected based on the exchange’s quarterly performance rankings. Corporate governance and financial statement data were gathered from official exchange disclosures, the Comprehensive Database of All Listed Companies (CODAL), and corporate filings, and cross-verified using TadbirPardaz financial software. Complete multi-year records were available for 42 companies, forming the final analytical sample.',
+					'Empirical analyses, including Pearson correlation tests, independent-samples t-tests comparing high- and low-independence boards, parametric diagnostics, and multiple linear regression, reveal statistically significant relationships between board independence and total corporate debt (r = 0.436, p < 0.05), financial leverage (r = 0.567, p < 0.01), and firm size (between-group p = 0.002). No significant association is found with the price-to-earnings (P/E) ratio or firm age. A parsimonious regression model incorporating board independence and firm size explains 39.8% of the variance in corporate debt (adjusted R² = 0.398, p = 0.001). Supplementary cross-sectional robustness tests on the 2015–2016 (1394 SH) fiscal snapshot further document pronounced sectoral heterogeneity between regulated banking institutions and non-financial industrial firms, clarifying how industry structure shapes capital-structure dynamics.'
+				],
+				more: 'Read the whole abstract',
+				less: 'Show less',
+				close: 'Close the thesis',
+				pageCount: '47 pages',
+				pageLabel: 'Page'
+			},
 			testimonial: {
 				quote:
 					'She was always willing to take on new challenges, learn quickly, and bring fresh ideas to the team. She didn’t just focus on completing her tasks; she often looked for better and more practical ways to get things done.',
@@ -701,6 +759,54 @@
 					'گواهی CPR و حمایت حیاتی پایه',
 					'باشگاه ابومسلم، ۲۰۰۴ تا ۲۰۲۴: بازیکن، مربی و داور دارای گواهی، با چهار سال مدیریت باشگاه.'
 				]
+			},
+			thesis: {
+				...thesisFile,
+				kicker: 'پژوهش',
+				heading: 'پایان نامه کارشناسی ارشد',
+				intro:
+					'پژوهشی که برای دریافت مدرک کارشناسی ارشد حسابداری انجام دادم؛ درباره رابطه ترکیب هیئت مدیره با میزان بدهی شرکت.',
+				meta: 'پایان نامه کارشناسی ارشد · حسابداری · ۲۰۱۶',
+				title: 'استقلال هیئت مدیره و بدهی شرکت',
+				subtitle: 'شواهد تجربی از ۵۰ شرکت برتر بورس اوراق بهادار تهران',
+				credit:
+					'دانشگاه آزاد اسلامی، واحد علوم و تحقیقات تهران · استاد راهنما: دکتر حبیب الله نخعی · استاد مشاور: دکتر کریم نخعی',
+				summary:
+					'در این پایان نامه بررسی کردم که آیا حضور مدیران مستقل در هیئت مدیره با میزان استقراض شرکت رابطه دارد یا نه. استقلال هیئت مدیره و اندازه شرکت در کنار هم ۳۹.۸ درصد از تغییرات بدهی شرکت را توضیح دادند.',
+				points: [
+					'نمونه: ۵۰ شرکت برتر بورس اوراق بهادار تهران که داده های چندساله ۴۲ شرکت از میان آن ها کامل بود.',
+					'روش: همبستگی پیرسون، آزمون t نمونه های مستقل و رگرسیون خطی چندگانه.',
+					'یافته: استقلال هیئت مدیره با کل بدهی (ضریب همبستگی ۰.۴۳۶) و اهرم مالی (ضریب همبستگی ۰.۵۶۷) رابطه معنادار دارد، اما با نسبت قیمت به سود و عمر شرکت رابطه معناداری ندارد.'
+				],
+				figures: [
+					{ value: '۵۰', label: 'شرکت برتر بورس تهران' },
+					{ value: '۴۲', label: 'شرکت با داده کامل' },
+					{ value: '۳۹.۸%', label: 'تغییرات بدهی توضیح داده شده' },
+					{ value: '۰.۵۶۷', label: 'همبستگی استقلال و اهرم مالی' }
+				],
+				tags: [
+					'استقلال هیئت مدیره',
+					'بدهی شرکت',
+					'اهرم مالی',
+					'حاکمیت شرکتی',
+					'بورس اوراق بهادار تهران'
+				],
+				read: 'مطالعه پایان نامه',
+				download: 'دانلود PDF',
+				venue:
+					'پایان نامه کارشناسی ارشد حسابداری · دانشگاه آزاد اسلامی، واحد علوم و تحقیقات تهران · ۲۰۱۶',
+				author: 'الهام ابوترابی',
+				abstract: [
+					'در سیر تحول شرکت های سهامی عام در چارچوب حاکمیت شرکتی، حضور مدیران مستقل در هیئت مدیره به یکی از پایه های اصلی نظارت سازمانی تبدیل شده است. مدیران مستقل (غیرموظف) وابستگی اجرایی مستقیمی به مدیریت ندارند و از این رو بهتر می توانند بر مدیران اجرایی نظارت بی طرفانه داشته باشند و تضاد نمایندگی میان سهامداران و مدیران را کاهش دهند.',
+					'این پایان نامه نقش و اثر تجربی استقلال هیئت مدیره را بر سطح بدهی شرکت های پیشرو بورسی ایران بررسی می کند. نمونه اولیه شامل ۵۰ شرکت برتر بورس اوراق بهادار تهران است که بر پایه رتبه بندی فصلی بورس انتخاب شده اند. داده های حاکمیت شرکتی و صورت های مالی از افشاهای رسمی بورس، سامانه کدال و گزارش های شرکت ها گردآوری و با نرم افزار مالی تدبیرپرداز تطبیق داده شد. داده های چندساله ۴۲ شرکت کامل بود و نمونه نهایی تحلیل را تشکیل داد.',
+					'تحلیل های تجربی، شامل آزمون همبستگی پیرسون، آزمون t نمونه های مستقل میان هیئت مدیره های با استقلال بالا و پایین و رگرسیون خطی چندگانه، رابطه آماری معناداری میان استقلال هیئت مدیره و کل بدهی شرکت (ضریب همبستگی ۰.۴۳۶)، اهرم مالی (ضریب همبستگی ۰.۵۶۷) و اندازه شرکت نشان می دهد. با نسبت قیمت به سود و عمر شرکت رابطه معناداری دیده نشد. مدل رگرسیونی شامل استقلال هیئت مدیره و اندازه شرکت ۳۹.۸ درصد از تغییرات بدهی شرکت را توضیح می دهد. آزمون های تکمیلی روی داده های سال مالی ۱۳۹۴ نیز تفاوت چشمگیر میان بانک ها و شرکت های صنعتی غیرمالی را نشان می دهد.'
+				],
+				note: 'متن پایان نامه به زبان انگلیسی است.',
+				more: 'نمایش کامل چکیده',
+				less: 'نمایش کمتر',
+				close: 'بستن پایان نامه',
+				pageCount: '۴۷ صفحه',
+				pageLabel: 'صفحه'
 			},
 			testimonial: {
 				quote:
@@ -1163,6 +1269,22 @@
 					</div>
 				</section>
 			</div>
+		</div>
+	</section>
+
+	<section id="thesis" class="band band-cream thesis-band">
+		<div class="wide-wrap">
+			<div class="center-heading reveal">
+				<div class="section-kicker" aria-label={c.thesis.kicker}>
+					<BookOpenText size={18} strokeWidth={2.1} animate={false} />
+					<span>{c.thesis.kicker}</span>
+				</div>
+				<h2>{c.thesis.heading}</h2>
+				<p>{c.thesis.intro}</p>
+				<div class="mini-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+			</div>
+
+			<ThesisShowcase thesis={c.thesis} />
 		</div>
 	</section>
 

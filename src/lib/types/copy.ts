@@ -1,4 +1,5 @@
 import type { Project } from './project';
+import type { Thesis } from './thesis';
 
 export type Locale = 'en' | 'fa';
 
@@ -59,6 +60,7 @@ export type Copy = {
 		alsoHeading: string;
 		also: string[];
 	};
+	thesis: Thesis;
 	testimonial: {
 		quote: string;
 		byline: string;
