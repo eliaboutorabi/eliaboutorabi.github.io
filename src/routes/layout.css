@@ -117,6 +117,7 @@
 	--cream-soft: #fffaf6;
 	--warm: #f7efe6;
 	--sand: #f4e7d4;
+	--canvas-dark: #16130f;
 	font-family:
 		'Lato',
 		ui-sans-serif,
@@ -135,7 +136,7 @@
 	--muted: #c8ad92;
 	--gold: #d8a65f;
 	--gold-light: #f0d2a6;
-	--cream: #16130f;
+	--cream: var(--canvas-dark);
 	--cream-soft: #211a14;
 	--warm: #1d1712;
 	--sand: #33261a;
@@ -149,6 +150,12 @@ body {
 	margin: 0;
 	min-width: 320px;
 	background: var(--cream);
+	color-scheme: light;
+}
+
+body:has(.dark-theme) {
+	background: var(--canvas-dark);
+	color-scheme: dark;
 }
 
 a {

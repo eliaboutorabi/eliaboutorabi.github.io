@@ -950,7 +950,7 @@
 		{ key: 'linkedin', label: c.nav.linkedin, href: linkedinUrl, kind: 'external' },
 		{ key: 'github', label: c.nav.github, href: githubUrl, kind: 'external' }
 	]);
-	let theme = $state<'light' | 'dark'>('light');
+	let theme = $state<'light' | 'dark'>('dark');
 	let themeIconActive = $state(false);
 	let activeNavKey = $state<HeaderNavKey | null>(null);
 	let contactCtaActive = $state(false);
