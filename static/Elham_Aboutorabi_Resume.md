@@ -25,15 +25,15 @@ Accounting professional and full-stack AI builder with a master's degree and 10+
 
 #### Independent Full-Stack AI Developer | Jun 2026 - Present
 
-- [Rowbot](https://rowbot.sh): Built and deployed a full-stack document-to-Excel app on Vercel with SvelteKit/TypeScript, Mistral OCR and OpenAI models. Added LangGraph/Deep Agents planning, tools, audit subagents, human review and persistent state, with source-linked multi-sheet exports and arithmetic checks.
-- [FirmScope](https://eliaboutorabi.github.io/big4dash/): Orchestrated AI-assisted research and data processing to assemble 651 observations from 71 primary sources. Designed custom interactive visualizations, linked evidence, a 3D office atlas and a 26-scene narrated tour for Big Four analysis.
+- [PHIFA](https://eliaboutorabi.github.io/phifa/): Wrote a 39-page research paper testing whether topological data analysis adds to standard baselines, across five null-calibrated case studies on public financial data; built the Python pipeline and companion site.
+- [Rowbot](https://rowbot.sh): Built and deployed a full-stack document-to-Excel app on Vercel: SvelteKit/TypeScript, Mistral OCR, LangGraph/Deep Agents, audit subagents, human review, source-linked exports and checked arithmetic.
+- [FirmScope](https://eliaboutorabi.github.io/big4dash/): Assembled 651 observations from 71 primary sources with AI-assisted research, then built a Big Four dashboard: linked evidence, a 3D office atlas and a 26-scene narrated tour.
 - [Verity](https://eliaboutorabi.github.io/Verity/): Built a custom agent harness with real-time voice over WebRTC, integrating OpenAI models, tool execution, federal-regulation retrieval, citation verification and document highlighting.
-- Apply daily self-directed AI study to deployed applications; publish [source code](https://github.com/eliaboutorabi), evidence and checks.
+- [Prompt2Column](https://github.com/eliaboutorabi/prompt2column): Built a local SvelteKit app that fills a spreadsheet column from one prompt — labels, scores or summaries — using on-device Ollama models, with batch runs, retries and CSV/JSON export.
 
 ### Dillard's | United States | Sales Specialist | Feb 2025 - Jun 2026
 
 - Earned recognition for typically exceeding $2,000 in daily sales against a $1,800 target; increased units per transaction through upselling and cross-selling.
-- Completed Dillard's Home Style Academy training in home and decor sales.
 - Served dozens of customers daily; handled high-volume POS transactions, cash handling, reconciliation and compliance.
 
 ### Shoniz | Birjand, Iran | Senior Sales Operations Analyst | 2019 - 2024
