@@ -484,7 +484,10 @@ a {
 .hero-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 0.98fr) minmax(420px, 1.02fr);
-	align-items: center;
+	/* The portrait is taller than the copy, so share a baseline rather than a
+	   centre: the photo then ends on the same line as the buttons. */
+	align-items: end;
+	align-content: center;
 	gap: clamp(28px, 4vw, 64px);
 	max-width: 1360px;
 	min-height: 68vh;
@@ -791,17 +794,19 @@ em {
 	-webkit-mask-image: linear-gradient(
 		180deg,
 		#000 0%,
-		#000 72%,
-		rgba(0, 0, 0, 0.72) 83%,
-		rgba(0, 0, 0, 0.2) 94%,
+		#000 78%,
+		rgba(0, 0, 0, 0.92) 86%,
+		rgba(0, 0, 0, 0.6) 92%,
+		rgba(0, 0, 0, 0.18) 97%,
 		transparent 100%
 	);
 	mask-image: linear-gradient(
 		180deg,
 		#000 0%,
-		#000 72%,
-		rgba(0, 0, 0, 0.72) 83%,
-		rgba(0, 0, 0, 0.2) 94%,
+		#000 78%,
+		rgba(0, 0, 0, 0.92) 86%,
+		rgba(0, 0, 0, 0.6) 92%,
+		rgba(0, 0, 0, 0.18) 97%,
 		transparent 100%
 	);
 }

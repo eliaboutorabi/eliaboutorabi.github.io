@@ -1148,7 +1148,7 @@
 
 			<div class="portrait-mark reveal" aria-label="Portrait of Eli">
 				<div class="portrait-frame">
-					<img src="/hero_headshot.png" alt="Portrait of Eli" />
+					<img src="/hero_headshot.webp" alt="Portrait of Eli" width="1254" height="1254" />
 				</div>
 			</div>
 		</div>

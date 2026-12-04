@@ -342,7 +342,7 @@
 						</div>
 						<figure class="deck-portrait deck-rise" style="--i: 1">
 							<span class="deck-portrait-halo" aria-hidden="true"></span>
-							<img src="/hero_headshot.png" alt={c.hero.eyebrow} />
+							<img src="/hero_headshot.webp" alt={c.hero.eyebrow} width="1254" height="1254" />
 						</figure>
 					</div>
 				{:else if slide.kind === 'work'}

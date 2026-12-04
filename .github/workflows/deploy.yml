@@ -10,6 +10,8 @@ on:
       - 'Elham_Aboutorabi_Resume.pdf'
       - 'fa.html'
       - 'fonts/**'
+      - 'hero_headshot.png'
+      - 'hero_headshot.webp'
       - 'index.html'
       - 'media/**'
       - 'robots.txt'
@@ -44,7 +46,7 @@ jobs:
       - name: Sync build output to repository root
         run: |
           rm -rf _app fonts media
-          rm -f .nojekyll Elham_Aboutorabi_Resume.md Elham_Aboutorabi_Resume.pdf fa.html hero_headshot.png index.html robots.txt
+          rm -f .nojekyll Elham_Aboutorabi_Resume.md Elham_Aboutorabi_Resume.pdf fa.html hero_headshot.png hero_headshot.webp index.html robots.txt
           cp -R build/. .
           touch .nojekyll
 
@@ -52,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .nojekyll _app fonts media Elham_Aboutorabi_Resume.md Elham_Aboutorabi_Resume.pdf fa.html hero_headshot.png index.html robots.txt
+          git add .nojekyll _app fonts media Elham_Aboutorabi_Resume.md Elham_Aboutorabi_Resume.pdf fa.html hero_headshot.png hero_headshot.webp index.html robots.txt
 
           if git diff --cached --quiet; then
             echo "No root build changes to commit."
