@@ -5,6 +5,7 @@
 		Award,
 		BadgeCheck,
 		BookOpenCheck,
+		BookOpenText,
 		BriefcaseBusiness,
 		ChevronLeft,
 		ChevronRight,
@@ -448,8 +449,26 @@
 								{/each}
 							</div>
 							<div class="deck-links deck-rise" style="--i: 9">
+								{#if project.paperUrl}
+									<a
+										class="deck-link deck-link-primary"
+										href={project.paperUrl}
+										target="_blank"
+										rel="noreferrer"
+										onmouseenter={() => (hovered = `${project.id}-paper`)}
+										onmouseleave={() => (hovered = null)}
+									>
+										<BookOpenText
+											size={14}
+											strokeWidth={2.1}
+											animate={hovered === `${project.id}-paper`}
+										/>
+										<span>{project.paperLabel}</span>
+									</a>
+								{/if}
 								<a
-									class="deck-link deck-link-primary"
+									class="deck-link"
+									class:deck-link-primary={!project.paperUrl}
 									href={project.liveUrl ?? project.setupUrl}
 									target="_blank"
 									rel="noreferrer"

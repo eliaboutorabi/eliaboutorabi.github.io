@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BadgeCheck, SquareArrowOutUpRight } from '@jis3r/icons';
+	import { BadgeCheck, BookOpenText, SquareArrowOutUpRight } from '@jis3r/icons';
 	import GithubMark from './GithubMark.svelte';
 	import type { Project } from '$lib/types/project';
 
@@ -99,8 +99,21 @@
 		</div>
 
 		<div class="project-actions">
+			{#if project.paperUrl}
+				<a
+					class="button project-button button-primary"
+					href={project.paperUrl}
+					target="_blank"
+					rel="noreferrer"
+				>
+					<BookOpenText size={16} strokeWidth={2.1} animate={false} />
+					<span>{project.paperLabel}</span>
+				</a>
+			{/if}
 			<a
-				class="button project-button button-primary"
+				class="button project-button"
+				class:button-primary={!project.paperUrl}
+				class:button-secondary={Boolean(project.paperUrl)}
 				href={project.liveUrl ?? project.setupUrl}
 				target="_blank"
 				rel="noreferrer"

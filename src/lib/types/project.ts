@@ -30,6 +30,9 @@ export type Project = {
 	/** Setup instructions for projects that run locally. */
 	setupUrl?: string;
 	setupLabel?: string;
+	/** A write-up to read, for research projects. It leads the actions when present. */
+	paperUrl?: string;
+	paperLabel?: string;
 	sourceUrl: string;
 	sourceLabel: string;
 	/** Optional caveat shown under the actions, e.g. an invite-only sign-up. */

@@ -35,9 +35,23 @@
 	type ContactKey = 'email' | 'phone' | 'location' | 'linkedin' | 'github';
 
 	// Locale-independent project facts, spread into each translation below.
+	const phifa = {
+		id: 'phifa',
+		index: '01',
+		paperUrl: 'https://eliaboutorabi.github.io/phifa/paper/phifa-paper.pdf',
+		liveUrl: 'https://eliaboutorabi.github.io/phifa/',
+		sourceUrl: 'https://github.com/eliaboutorabi/phifa'
+	};
+	const phifaMedia = {
+		kind: 'youtube' as const,
+		label: 'youtube.com · PHIFA',
+		id: 'BdMKvffQpOU',
+		poster: '/media/phifa-video-poster.jpg'
+	};
+
 	const rowbot = {
 		id: 'rowbot',
-		index: '01',
+		index: '02',
 		liveUrl: 'https://rowbot.sh',
 		sourceUrl: 'https://github.com/eliaboutorabi/rowbot'
 	};
@@ -58,7 +72,7 @@
 
 	const verity = {
 		id: 'verity',
-		index: '03',
+		index: '04',
 		liveUrl: 'https://eliaboutorabi.github.io/Verity/',
 		sourceUrl: 'https://github.com/eliaboutorabi/Verity'
 	};
@@ -71,7 +85,7 @@
 
 	const firmScope = {
 		id: 'firmscope',
-		index: '02',
+		index: '03',
 		liveUrl: 'https://eliaboutorabi.github.io/big4dash/',
 		sourceUrl: 'https://github.com/eliaboutorabi/big4dash'
 	};
@@ -84,7 +98,7 @@
 
 	const prompt2column = {
 		id: 'prompt2column',
-		index: '04',
+		index: '05',
 		setupUrl: 'https://github.com/eliaboutorabi/prompt2column#quick-start',
 		sourceUrl: 'https://github.com/eliaboutorabi/prompt2column'
 	};
@@ -157,10 +171,47 @@
 				kicker: 'Selected Work',
 				title: 'The Portfolio',
 				intro:
-					'Projects where financial judgement and applied AI meet. Explore the walkthroughs and source code, then open a live app or follow the local setup instructions.',
+					'Research and applications where financial judgement and applied AI meet. Explore the walkthroughs and source code, then read the paper, open a live app or follow the local setup instructions.',
 				upcoming:
 					'More in progress: a driver-based forecast engine, an agentic close workflow and an executive reporting suite.',
 				projects: [
+					{
+						...phifa,
+						meta: 'Research · Topological Data Analysis',
+						title: 'PHIFA',
+						subtitle: 'Persistent homology in finance and accounting',
+						text: 'A paper and interactive companion asking what topological data analysis actually adds. Five case studies on public data — market crashes, accounting fraud, corporate failure, a Bitcoin payment network and laundering rings — each against a null model that keeps everything the claim takes as given.',
+						points: [
+							'The answer is mostly no: the pictures topology draws show what covariance, tails or a linear score already know. The exception is money that goes round a directed cycle.',
+							'Negative results invite the suspicion that the code is wrong, so the project audited itself: every result rebuilt from raw data, several claims corrected and one withdrawn in public.',
+							'Every number in the paper and on the site is read from a results file the pipeline writes, and all 97 references were checked against their Crossref or arXiv records.',
+							'A page per study with live figures, a ten-chapter tutorial and a laundering-ring playground, all over a persistence engine that runs in the browser.'
+						],
+						figures: [
+							{ value: '5', label: 'Null-calibrated studies' },
+							{ value: '97', label: 'Checked references' },
+							{ value: '39 pp', label: 'Paper, plus a methods note' }
+						],
+						tags: [
+							'Python',
+							'SvelteKit',
+							'TypeScript',
+							'Persistent homology',
+							'Ball Mapper',
+							'REVTeX'
+						],
+						paperLabel: 'Read the paper',
+						liveLabel: 'Open the companion site',
+						sourceLabel: 'View the code',
+						note: 'An independent research project on public data, self-published and not peer reviewed. The paper, the methods note and the audit that corrected it are all on the site.',
+						media: {
+							...phifaMedia,
+							title:
+								'What topology adds: topological data analysis of financial and accounting data',
+							play: 'Play the PHIFA walkthrough',
+							watch: 'Watch the PHIFA walkthrough on YouTube'
+						}
+					},
 					{
 						...rowbot,
 						meta: 'Agentic AI · Document Automation',
@@ -531,10 +582,39 @@
 				kicker: 'نمونه کارها',
 				title: 'پورتفولیو',
 				intro:
-					'پروژه هایی که در آن ها قضاوت مالی و هوش مصنوعی کاربردی به هم می رسند. ویدیوهای معرفی و کد را ببینید، سپس برنامه آنلاین را باز کنید یا راهنمای اجرای محلی را دنبال کنید.',
+					'پژوهش و برنامه هایی که در آن ها قضاوت مالی و هوش مصنوعی کاربردی به هم می رسند. ویدیوهای معرفی و کد را ببینید، سپس مقاله را بخوانید، برنامه آنلاین را باز کنید یا راهنمای اجرای محلی را دنبال کنید.',
 				upcoming:
 					'پروژه های بعدی در راه است: موتور پیش بینی محرک محور، فرایند بستن حساب با عامل هوشمند و مجموعه گزارش های مدیریتی.',
 				projects: [
+					{
+						...phifa,
+						meta: 'پژوهش · تحلیل داده توپولوژیک',
+						title: 'PHIFA',
+						subtitle: 'هومولوژی پایا در مالی و حسابداری',
+						text: 'یک مقاله پژوهشی به همراه وبسایت تعاملی که می پرسد تحلیل داده توپولوژیک واقعا چه چیزی اضافه می کند. پنج مطالعه موردی روی داده های عمومی: سقوط بازار، تقلب حسابداری، ورشکستگی شرکت ها، شبکه پرداخت بیت کوین و حلقه های پولشویی؛ هر کدام در برابر مدل پوچی که هر آنچه ادعا مفروض می گیرد را حفظ می کند.',
+						points: [
+							'پاسخ بیشتر منفی است. توپولوژی تصویرهای درستی از داده مالی می کشد، اما در این مطالعه ها آن تصویرها همان چیزی را نشان می دهند که کوواریانس، دنباله ها یا یک امتیاز خطی از پیش می دانند. استثنا پولی است که در یک چرخه جهت دار می چرخد.',
+							'نتیجه منفی این گمان را ایجاد می کند که کد اشتباه است، بنابراین پروژه خودش را حسابرسی کرد: هر نتیجه از داده خام و با حافظه پنهان خالی بازسازی شد، چند ادعا اصلاح و یکی به صورت علنی پس گرفته شد.',
+							'هر عدد در مقاله و در سایت از فایل نتیجه ای خوانده می شود که اسکریپتی در همین مخزن می نویسد، و هر ۹۷ ارجاع با رکورد Crossref یا arXiv آن ها بررسی شده است.',
+							'وبسایت همراه برای هر مطالعه یک صفحه با نمودارهای زنده، یک آموزش ده فصلی و زمین بازی حلقه های پولشویی دارد؛ همه روی موتور پایایی که داخل مرورگر اجرا می شود.'
+						],
+						figures: [
+							{ value: '۵', label: 'مطالعه با مدل پوچ' },
+							{ value: '۹۷', label: 'ارجاع بررسی شده' },
+							{ value: '۳۹', label: 'صفحه مقاله، با یادداشت روش' }
+						],
+						tags: ['Python', 'SvelteKit', 'TypeScript', 'هومولوژی پایا', 'Ball Mapper', 'REVTeX'],
+						paperLabel: 'خواندن مقاله',
+						liveLabel: 'باز کردن سایت همراه',
+						sourceLabel: 'دیدن کد',
+						note: 'یک پروژه پژوهشی مستقل روی داده های عمومی که خودم منتشر کرده ام و داوری همتا نشده است. مقاله، یادداشت روش و حسابرسی که آن را اصلاح کرد همگی در سایت هستند.',
+						media: {
+							...phifaMedia,
+							title: 'توپولوژی چه چیزی اضافه می کند: تحلیل داده توپولوژیک در مالی و حسابداری',
+							play: 'پخش ویدیوی معرفی PHIFA',
+							watch: 'تماشای ویدیوی PHIFA در یوتیوب'
+						}
+					},
 					{
 						...rowbot,
 						meta: 'هوش مصنوعی عاملی · اتوماسیون اسناد',
@@ -1284,7 +1364,7 @@
 				<div class="mini-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
 			</div>
 
-			<ThesisShowcase thesis={c.thesis} />
+			<ThesisShowcase thesis={c.thesis} flipped={projects.length % 2 === 1} />
 		</div>
 	</section>
 

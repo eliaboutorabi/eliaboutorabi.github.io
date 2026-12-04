@@ -4,7 +4,7 @@
 	import type { Thesis } from '$lib/types/thesis';
 	import './thesis.css';
 
-	let { thesis }: { thesis: Thesis } = $props();
+	let { thesis, flipped = false }: { thesis: Thesis; flipped?: boolean } = $props();
 
 	// The card shows the first five pages as a fanned stack, the cover on top.
 	const fanPages = [5, 4, 3, 2, 1];
@@ -78,7 +78,7 @@
 	});
 </script>
 
-<article class="project-card project-feature thesis-card reveal">
+<article class="project-card project-feature thesis-card reveal" class:flipped>
 	<div class="feature-media thesis-media">
 		<a
 			class="thesis-deck"
